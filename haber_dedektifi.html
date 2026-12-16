@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Haber Dedektifi: 2 Yalan 1 Gerçek</title>
+<meta name="claude:search" content="Haber Dedektifi, ortaokul öğrencileri için görsel bir sahte haber dedektifliği oyunudur. Oyuncu Dedektif Mercek ile 5 kuralı öğrenir, 10 dosyada tarayıcı penceresi gibi görünen üç haberden gerçeğini bulur. Süre, büyüteç, seri puanı, konfeti ve rütbe raporu içerir. Medya okuryazarlığı oyunu olarak da bilinir.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef1f8;--bg2:#d9defa;--card:#fff;--tx:#16203a;--mu:#5a6580;--bd:#d3daea;--ac:#4a3cf0;--acx:#fff;--ok:#12865a;--no:#c8341f;--gold:#f5b301;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--bg2:#1d1647;--card:#151c33;--tx:#eaf0ff;--mu:#98a4c4;--bd:#2a3558;--ac:#8b7bff;--acx:#0b1020;--ok:#4fe3a3;--no:#ff7a66}}
+:root[data-theme="dark"]{--bg:#0b1020;--bg2:#1d1647;--card:#151c33;--tx:#eaf0ff;--mu:#98a4c4;--bd:#2a3558;--ac:#8b7bff;--acx:#0b1020;--ok:#4fe3a3;--no:#ff7a66}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 20% 0,var(--bg2),var(--bg) 60%) fixed var(--bg)}
+#app{max-width:1000px;margin:0 auto;padding:14px}
+button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 16px;transition:transform .12s}
+button:hover:not(:disabled){transform:translateY(-2px)}
+button.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+.hero{text-align:center;padding:26px 10px}
+.lg{font-size:4.5rem;animation:fl 3s ease-in-out infinite}
+.hero h1{font-size:clamp(1.8rem,6vw,3rem);letter-spacing:.08em;margin:.1em 0;background:linear-gradient(90deg,var(--ac),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:1.2rem;color:var(--mu);margin:0 0 14px}
+.det{display:flex;gap:10px;align-items:flex-start;margin:10px auto;max-width:640px;text-align:left}
+.av{font-size:2.2rem;background:var(--card);border:2px solid var(--ac);border-radius:50%;width:56px;height:56px;display:grid;place-items:center;flex:none}
+.bub{background:var(--card);border:2px solid var(--bd);border-radius:4px 16px 16px 16px;padding:10px 14px;min-height:56px;flex:1}
+.hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
+.st2{display:flex;gap:10px;align-items:center;font-weight:700}
+.mt{padding:4px 10px}
+.pg{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin:8px 0}
+.pg i{display:block;height:100%;background:var(--ac);transition:width .4s}
+.tm{position:relative;height:22px;background:var(--bd);border-radius:12px;overflow:hidden;margin-bottom:6px}
+.tm div{height:100%;background:var(--ok);transition:background .3s}.tm div.low{background:var(--no)}
+.tm span{position:absolute;inset:0;text-align:center;font-weight:700;font-size:.85rem;line-height:22px}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:12px 0}
+.win{background:var(--card);border:2px solid var(--bd);border-radius:14px;overflow:hidden;animation:pop .5s both;display:flex;flex-direction:column}
+.win.ok{border-color:var(--ok);box-shadow:0 0 0 3px var(--ok)}
+.win.no{border-color:var(--no);box-shadow:0 0 0 3px var(--no);animation:shk .4s}
+.win.dim{opacity:.85}
+.tb{display:flex;align-items:center;gap:5px;background:var(--bd);padding:7px 10px}
+.tb i{width:10px;height:10px;border-radius:50%;background:var(--mu);opacity:.6;flex:none}
+.url{flex:1;background:var(--card);border-radius:10px;padding:2px 10px;font-size:.78rem;margin-left:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:filter .5s}
+.bl{filter:blur(5px)}
+.ban{height:96px;display:grid;place-items:center;position:relative}
+.ban span{font-size:3.4rem;filter:drop-shadow(0 4px 6px #0006)}
+.cb{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.logo{font-weight:900;font-size:.72rem;letter-spacing:.12em;color:var(--ac)}
+.cb b{font-size:1.02rem;line-height:1.3}
+.by{font-size:.8rem;color:var(--mu);transition:filter .5s}
+.row{display:flex;gap:8px;margin-top:auto}.row button{flex:1;padding:8px;font-size:.9rem}
+.ex{margin:0;font-size:.9rem}
+.chip{align-self:flex-start;background:var(--bd);border-radius:20px;padding:3px 10px;font-size:.78rem;font-weight:700}
+.st{position:absolute;top:30px;right:8px;font-weight:900;font-size:1.5rem;border:4px solid;border-radius:8px;padding:0 10px;transform:rotate(-12deg);background:var(--card);animation:stp .35s both}
+.st.g{color:var(--ok)}.st.r{color:var(--no)}
+.res{border-radius:14px;padding:12px 14px;font-weight:600;border:2px solid}
+.res.ok{border-color:var(--ok);color:var(--ok)}.res.no{border-color:var(--no);color:var(--no)}
+.panel{background:var(--card);border:2px solid var(--bd);border-radius:16px;padding:18px;margin:12px 0}
+.big{font-size:3.6rem;text-align:center}
+.sx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.sx div{background:var(--bg);border-radius:12px;padding:10px}.sx b{display:block;font-size:1.5rem}
+.rr{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--bd);font-size:.92rem}
+.ex2{background:var(--bg);border-left:4px solid var(--no);border-radius:8px;padding:8px 12px;margin:10px 0}
+.dots{display:flex;gap:6px;justify-content:center;margin:6px 0}.dots i{width:10px;height:10px;border-radius:50%;background:var(--bd)}.dots i.on{background:var(--ac)}
+.cf{position:fixed;top:-30px;z-index:9;pointer-events:none;animation:fall 2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.95)}}
+@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes stp{from{transform:rotate(-12deg) scale(3);opacity:0}}
+@keyframes fl{50%{transform:translateY(-10px) rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var RULES=[
+["🌐","Kural 1: Alan adını kontrol et","Adres .gov.tr, .edu.tr gibi resmî uzantılı mı? Kurum adına benzeyen ama garip, uzun ve çizgili adreslere (ör. saglik-mucizeleri.net) şüpheyle bak."],
+["😱","Kural 2: Başlığa kapılma","“Şok!”, “Hemen tıkla!”, “Doktorlar saklıyor!” gibi abartılı ve duygu uyandıran başlıklar tık tuzağıdır. Gerçek haberler genelde sakin ve nettir."],
+["📅","Kural 3: Tarih ve görseli sorgula","Haberin yayın tarihi var mı? Görsel, haberin konusuyla ve zamanıyla uyuşuyor mu? Eski bir fotoğraf yeni bir olay gibi gösterilebilir."],
+["🎓","Kural 4: Kaynağı ve uzmanı ara","“Bilim insanları açıkladı” demek yetmez. Hangi kurum, hangi uzman, hangi araştırma? Adı ve bağlantısı olmayan iddiaya güvenme."],
+["✍️","Kural 5: Yazım ve dile bak","Çok sayıda yazım hatası, büyük harf ve ünlem kullanımı, özensiz çeviri; haberin profesyonel bir kurumdan gelmediğini gösterebilir."]];
+// [tema, GERÇEK, YALAN1, YALAN2]  kart = [başlık, alan adı, yazar/tarih, açıklama]
+var L=[
+["🔬 Bilim ve Teknoloji",
+["TÜBİTAK Kutup Araştırmaları Enstitüsü Koordinesinde Gerçekleştirilen Ulusal Antarktika Bilim Seferi Tamamlandı","www.tubitak.gov.tr","Kurumsal duyuru · tarih ve kaynak belirtilmiş","Resmî kurum sitesinde yayımlanmış, sakin bir dille yazılmış ve doğrulanabilir."],
+["Bilim İnsanları Açıkladı: Günde 3 Bardak Limonlu Su İçenlerin Uyku İhtiyacı Tamamen Ortadan Kalkıyor!","www.saglikmucizeleri-haber.net","Yazar: belirtilmemiş · Tarih: yok","Tık tuzağı ve kaynaksız iddia: hangi bilim insanları, hangi araştırma? Alan adı da şüpheli."],
+["Mars Yüzeyinde Antik Döneme Ait Dev Su Kanalları ve Şehir Kalıntıları Görüntülendi!","www.uzaygizemleri24.com","Yazar: “Uzay Muhabiri” · Görsel tarihi: belirsiz","Bağlamından koparılmış görsel ve abartılı iddia. Bilimsel kurumlar böyle bir bulgu duyurmamıştır."]],
+["🩺 Sağlık",
+["Sağlık Bakanlığı: Mevsimsel Grip Aşısı Risk Gruplarına Ücretsiz Uygulanıyor","www.saglik.gov.tr","Resmî duyuru · kurum bilgisi var","Resmî .gov.tr adresi, net bilgi ve sakin dil. Doğrulama için kurumun kendi sitesine bakılabilir."],
+["Tek Damla Bu Bitkisel Yağ Diyabeti 3 Günde Bitiriyor! Doktorlar Sizden Saklıyor","www.sifa-formulu-24.com","Yazar: yok · Tarih: yok","Tık tuzağı ve komplo dili: “doktorlar saklıyor” klasik bir manipülasyondur. Uzman adı ve kaynak yok."],
+["Telefon Ekranına Bakmak Gözleri KALICI OLARAK Kör Ediyor, Uzmanlar Uyarıyor!!!","www.saglikhaberlerim.info","Yazar: Admin · Tarih: yok","Uzman adı verilmeden “uzmanlar uyarıyor” denmiş; büyük harf ve ünlemler dikkat çekme amaçlıdır."]],
+["🚀 Uzay",
+["NASA’nın James Webb Uzay Teleskobu Aralık 2021’de Fırlatıldı","www.nasa.gov","Kurumsal kaynak · tarih belirtilmiş","Fırlatma, NASA’nın resmî sitesinde yer alan doğrulanmış bir olaydır."],
+["Ay’ın Karanlık Yüzünde Uzaylı Üssü Bulundu, NASA Gizledi!","www.gizli-uzay-dosyalari.net","Yazar: belirtilmemiş · Görsel: kaynağı yok","Komplo dili ve kanıtsız iddia. Görselin nereden alındığı belirtilmemiş."],
+["Dünya’ya Yaklaşan Dev Asteroit Yarın Tüm Şehirleri Yok Edecek","www.sonhaber-dunya.org","Tarih: 2014 (eski haber yeniden paylaşılmış)","Eski bir içerik güncelmiş gibi sunulmuş. Tarih kontrolü ve uzay kurumlarının açıklamaları bu iddiayı çürütür."]],
+["🌍 Çevre",
+["Sıfır Atık Projesi Türkiye’de 2017’den Bu Yana Yürütülüyor","www.sifiratik.gov.tr","Resmî kurumsal sayfa","Proje, resmî web sitesinde tanıtılmaktadır; bilgi sakin ve doğrulanabilir."],
+["Plastik Yiyen Bakteri Sayesinde Dünyadaki Tüm Plastik 1 Haftada Yok Olacak!","www.yesil-dunya-haber.net","Yazar: belirtilmemiş · Tarih: yok","Bilimsel bir gelişmeyi abartıp kesinmiş gibi sunuyor. Süre iddiası gerçekçi değil, araştırma kaynağı yok."],
+["Okullarda Yarından İtibaren Su Kullanımı Yasaklanıyor, Bakanlık Karar Aldı","www.egitimhaber-bugun.com","Yazar: yok · Alıntı yapılan kurum bağlantısı yok","Ciddi bir karar iddiası ama bakanlık kaynağı yok. Mantık da yok: bunu resmî sitede aramak gerekir."]],
+["⚽ Spor",
+["Türkiye A Milli Kadın Voleybol Takımı 2023 Avrupa Şampiyonası’nı Kazandı","www.tvf.org.tr","Federasyon resmî sitesi","Resmî federasyon kaynağı ve doğrulanabilir bir sonuç."],
+["Yeni Kural: Futbol Maçları 20 Dakika Olacak, FIFA Duyurdu!","www.spor-flash-haber.net","Yazar: belirtilmemiş · FIFA bağlantısı yok","Büyük bir kural değişikliği iddiası ama FIFA’nın kendi sitesinden bir bağlantı yok."],
+["Ünlü Sporcunun Kulüp Başkanıyla Gizli Anlaşması Ortaya Çıktı!!","www.spor-dedikodu24.com","Yazar: Admin · Tarih: yok","Kim, hangi anlaşma? Belirsiz, duygu uyandıran bir başlık; kanıt ve kaynak yok."]],
+["🏛️ Tarih",
+["Anıtkabir 1953 Yılında Ziyarete Açıldı","www.anitkabir.tsk.tr","Resmî kurum sitesi","Resmî .tsk.tr adresinde yer alan, tarihsel olarak doğrulanmış bilgi."],
+["Yeni Bulunan Belge: Troya Aslında Konya’da Kurulmuştu","www.tarihin-sirlari.net","Yazar: belirtilmemiş · Belge: gösterilmemiş","Hangi belge, hangi arkeolog? Kaynak yok. Arkeolojik bulgular ancak bilimsel yayınlarla duyurulur."],
+["Piri Reis Haritasını Uzaylılar Çizdi, Bilim İnsanları Şok Oldu!","www.gizemli-tarih.org","Görsel tarihi ve kaynağı belirtilmemiş","Tık tuzağı: “şok oldu” ifadesi ve bilimsel kanıt olmadan öne sürülen uzaylı iddiası."]],
+["📱 Teknoloji ve İnternet",
+["Togg 2023 Yılında Seri Üretime Geçti","www.togg.com.tr","Üreticinin resmî sitesi","Resmî şirket sitesinde doğrulanabilir; sakin ve net bir dille anlatılmış."],
+["Bu Uygulamayı İndiren Herkese 5000 TL Hediye! Hemen Linke Tıkla","www.hediye-firsat-tl.net","Yazar: yok · Tarih: yok","Tuzak: tıklatıp kişisel bilgi toplamayı hedefler. “Hemen tıkla” baskısı tehlike işaretidir."],
+["Telefonunu Geceleri Şarjda Bırakanların Bataryası Patlıyor, Operatörler Uyarıyor","www.teknoloji-uyari-merkezi.info","Yazar: Admin · Operatör adı verilmemiş","Hangi operatör, hangi açıklama? Atıf yok. Korku uyandıran başlık, doğrulanabilir kanıt yok."]],
+["🐋 Hayvanlar ve Doğa",
+["Bilim İnsanları: Mavi Balina Hâlâ Dünya’nın Bilinen En Büyük Hayvanı","www.nationalgeographic.com","Bilimsel kaynaklı yayın","Bilimsel olarak doğrulanmış bilgi, güvenilir bir yayın kuruluşunda yer alır."],
+["Köpekler Artık İnsan Gibi Konuşabiliyor: Üniversite Açıkladı","www.hayvan-gundemi.net","Yazar: belirtilmemiş · Üniversite adı yok","“Üniversite açıkladı” denmiş ama hangi üniversite? Kaynak olmadan bu iddiaya inanma."],
+["Yarın Sabah İstanbul’da Kar Yerine Kurbağa Yağacak!","www.dogada-sok-olaylar.com","Tarih: yok · Meteoroloji bağlantısı yok","Gerçek hava tahmini MGM gibi resmî kaynaklardan yapılır; abartılı ve kanıtsız bir iddia."]],
+["🎓 Eğitim",
+["MEB: Zorunlu Eğitim 12 Yıl Olarak Uygulanıyor","www.meb.gov.tr","Resmî bakanlık sitesi","Resmî .gov.tr alan adı ve doğrulanabilir bilgi."],
+["Yeni Sistem: Okullarda Ödev Kalktı, Sınavları Yapay Zekâ Yapacak!","www.egitimdeki-yenilik.net","Yazar: belirtilmemiş · MEB bağlantısı yok","Büyük bir değişiklik iddiası var ama resmî açıklama ya da bağlantı verilmemiş."],
+["Bu 3 Yöntemle Hiç Ders Çalışmadan Tam Puan Alın! Okullar Sizden Saklıyor","www.kolay-basari-24.com","Yazar: yok · Tarih: yok","Tık tuzağı: karşılığında bir şeyler satmak veya sizi tıklatmak için hazırlanmış mucize vaadi."]],
+["💬 Sosyal Medya",
+["Dünya Sağlık Örgütü COVID-19’u 11 Mart 2020’de Pandemi İlan Etti","www.who.int","Uluslararası kuruluşun resmî sitesi","Resmî kuruluş sitesinde yer alan, geniş çapta doğrulanmış bir bilgi."],
+["Hesabınız 24 Saat İçinde Silinecek! Bu Mesajı 10 Kişiye Gönderin","(zincir mesaj, kaynak yok)","Gönderen belirsiz · Platform adı yok","Zincir mesaj: panik yaratıp yaymanı ister. Platformlar böyle uyarıları kişilere zincir mesajla göndermez."],
+["Ünlü Şirket Tüm Kullanıcı Verilerini Ücretsiz Dağıtıyor, Hemen Kontrol Et","www.veri-kontrol-hemen.net","Yazar: Admin · Tarih: yok","Kişisel verini girmeni isteyen tuzak olabilir. Şirket adı ve resmî açıklama yok."]]
+];
+var EX=["www.saglik-gov-resmi.net  ≠  saglik.gov.tr","“ŞOK! Doktorlar bunu senden saklıyor!”","Tarihi 2014 olan bir yazı: “Bu olay YARIN yaşanacak!”","“Uzmanlar açıkladı…” Hangi uzmanlar? Hangi kurum?","“BU FIRSATI KACIRMAYIN!!! hemen tıkla…”"];
+var RK=[[9,"🏆 Baş Dedektif"],[7,"🥇 Usta Dedektif"],[5,"🥈 Kıdemli Dedektif"],[3,"🥉 Çırak Dedektif"],[0,"📚 Stajyer Dedektif"]];
+var app=document.getElementById("app"),S={},AC,mute=false,TM,TY;
+function h(x,k){app.innerHTML=x;if(!k)window.scrollTo(0,0)}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function hue(s){var n=0;for(var i=0;i<s.length;i++)n+=s.charCodeAt(i)*(i+1);return n%360}
+function nm(d){return d.charAt(0)=="("?"ZİNCİR MESAJ":d.replace(/^www\./,"").split(".")[0].replace(/-/g," ").toUpperCase()}
+function cls(e){e=e.toLowerCase();if(/yazım|büyük harf|ünlem/.test(e))return 4;if(/tarih|görsel|eski/.test(e))return 2;if(/tık tuzağı|şok|komplo|mucize|tuzak|zincir|abart|panik|hediye/.test(e))return 1;if(/kaynak|uzman|atıf|hangi|bağlantı/.test(e))return 3;return 0}
+function snd(a){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();a.forEach(function(n,i){var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.12;o.type="triangle";o.frequency.value=n;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.start(t);o.stop(t+.22)})}catch(e){}}
+function conf(){var e=["🎉","⭐","✨","🔍","🏅"];for(var i=0;i<26;i++){var s=document.createElement("span");s.className="cf";s.textContent=e[i%5];s.style.cssText="left:"+Math.random()*100+"vw;animation-delay:"+Math.random()*.6+"s;font-size:"+(16+Math.random()*20)+"px";document.body.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),2800)}}
+function say(t,fresh){clearInterval(TY);var el=document.getElementById("sp");if(!el)return;if(!fresh){el.textContent=t;return}var i=0;el.textContent="";TY=setInterval(function(){el.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(TY)},16)}
+function mut(){mute=!mute;draw(0)}
+function bubble(){return '<div class="det"><div class="av">🕵️</div><div class="bub" id="sp"></div></div>'}
+function home(){clearInterval(TM);h('<div class="hero"><div class="lg">🔍</div><h1>HABER DEDEKTİFİ</h1><p class="sub">2 Yalan 1 Gerçek</p>'+bubble()+'<p><button class="p" onclick="rules(0)">🚀 Göreve Başla</button></p></div>');say("Merhaba, ben Dedektif Mercek! Şehre yalan haberler yayan bir çete var. Onları durdurmak için yardımına ihtiyacım var, çırağım. Hazır mısın?",1)}
+function rules(i){var r=RULES[i],d="";for(var j=0;j<5;j++)d+='<i class="'+(j<=i?"on":"")+'"></i>';h('<div class="panel" style="max-width:640px;margin:20px auto"><div class="mu" style="text-align:center;color:var(--mu)">🎒 Dedektif Çantası · '+(i+1)+'/5</div><div class="dots">'+d+'</div><div class="big">'+r[0]+'</div><h2 style="text-align:center;margin:.2em 0">'+r[1]+'</h2><p>'+r[2]+'</p><div class="ex2"><b>🚩 Sahte örnek:</b><br>'+EX[i]+'</div><div class="row">'+(i>0?'<button onclick="rules('+(i-1)+')">← Geri</button>':'')+'<button class="p" onclick="'+(i<4?'rules('+(i+1)+')':'start()')+'">'+(i<4?'Sonraki kural →':'🕵️ Soruşturmaya Başla')+'</button></div></div>')}
+function start(){S={lv:0,score:0,right:0,streak:0,best:0,fool:[0,0,0,0,0],get:[0,0,0,0,0]};level()}
+var HI=["Yeni dosya açıldı! Üç haberden yalnızca biri gerçek. Zaman daralıyor!","Şüpheli haberler masada. İpucu için 🔍 İncele’yi kullanabilirsin ama hakkın sınırlı.","Dikkat et, yalan haberler çok inandırıcı görünebilir. Adreslere ve başlıklara bak!"];
+function level(){var d=L[S.lv];S.cards=shuf([{c:d[1],r:1},{c:d[2],t:cls(d[2][3])},{c:d[3],t:cls(d[3][3])}]);S.lens=2;S.open=[];S.done=0;S.t=45;S.pick=null;S.msg=HI[S.lv%3];tick();draw(1)}
+function tick(){clearInterval(TM);TM=setInterval(function(){S.t-=.1;var b=document.getElementById("tb");if(b){b.style.width=Math.max(S.t,0)/45*100+"%";b.className=S.t<10?"low":""}var tt=document.getElementById("tt");if(tt)tt.textContent=Math.ceil(Math.max(S.t,0));if(S.t<=0)pick(-1)},100)}
+function card(k,i){var c=k.c,o=S.open.indexOf(i)>-1||S.done,hu=hue(c[1]),cl="win";if(S.done)cl+=k.r?" ok":(S.pick===i?" no":" dim");
+var x='<div class="'+cl+'" style="animation-delay:'+i*.12+'s"><div class="tb"><i></i><i></i><i></i><span class="url'+(o?"":" bl")+'">'+(c[1].charAt(0)=="("?"⚠️ bağlantı yok":"🔗 "+c[1])+'</span></div><div class="ban" style="background:linear-gradient(135deg,hsl('+hu+',70%,48%),hsl('+(hu+50)+',65%,28%))"><span>'+L[S.lv][0].split(" ")[0]+'</span>'+(S.done?'<div class="st '+(k.r?"g":"r")+'">'+(k.r?"GERÇEK":"YALAN")+'</div>':'')+'</div><div class="cb"><div class="logo">'+nm(c[1])+'</div><b>'+c[0]+'</b><div class="by'+(o?"":" bl")+'">🖊️ '+c[2]+'</div>';
+if(S.done)x+='<p class="ex">'+(k.r?"✅ ":"🚩 ")+c[3]+'</p>'+(k.r?"":'<span class="chip">'+RULES[k.t][0]+' '+RULES[k.t][1].split(": ")[1]+'</span>');
+else x+='<div class="row"><button '+(S.lens<1||o?"disabled":"")+' onclick="lens('+i+')">🔍 İncele</button><button class="p" onclick="pick('+i+')">Bu gerçek!</button></div>';
+return x+'</div></div>'}
+function draw(fresh){var d=L[S.lv],x='<div class="hud"><div><b>DOSYA #'+(S.lv+1)+'</b> · '+d[0]+'</div><div class="st2"><span>🔍 '+S.lens+'</span><span>🔥 '+S.streak+'</span><span>⭐ '+S.score+'</span><button class="mt" onclick="mut()">'+(mute?"🔇":"🔊")+'</button></div></div><div class="pg"><i style="width:'+S.lv*10+'%"></i></div>';
+if(!S.done)x+='<div class="tm"><div id="tb" style="width:'+Math.max(S.t,0)/45*100+'%"></div><span id="tt">'+Math.ceil(S.t)+'</span></div>';
+x+=bubble();
+if(S.done){var ok=S.pick>=0&&S.cards[S.pick].r;x+='<div class="res '+(ok?"ok":"no")+'">'+(ok?"🎉 Doğru! +"+S.gain+" puan"+(S.streak>1?" · 🔥 "+S.streak+" seri!":""):(S.pick<0?"⏰ Süre doldu!":"💥 Tuzağa düştün!"))+'</div>'}
+x+='<div class="g">';S.cards.forEach(function(k,i){x+=card(k,i)});x+='</div>';
+if(S.done)x+='<p style="text-align:center"><button class="p" onclick="next()">'+(S.lv<9?"Sonraki dosya →":"📋 Dosya Raporunu Gör")+'</button></p>';
+h(x,!fresh);say(S.msg,fresh)}
+function lens(i){if(S.lens<1||S.open.indexOf(i)>-1)return;S.lens--;S.open.push(i);S.msg="Büyüteçle baktım: adres ve yazar bilgisi görünür oldu. Güvenilir bir kurum gibi mi duruyor?";snd([880]);draw(0)}
+function pick(i){if(S.done)return;clearInterval(TM);S.pick=i;S.done=1;S.gain=0;var k=i>=0?S.cards[i]:null;
+if(k&&k.r){S.streak++;S.best=Math.max(S.best,S.streak);S.right++;S.gain=Math.max(10-2*S.open.length,6)+Math.floor(Math.max(S.t,0)/9)+Math.min(S.streak-1,3)*2;S.score+=S.gain;S.cards.forEach(function(c){if(!c.r)S.get[c.t]++});S.msg=["Harika gözlem! Gerçek haberi buldun.","Muhteşem! Çete bu sefer seni kandıramadı.","Süper dedektiflik! Kanıtları doğru okudun."][S.lv%3];conf();snd([523,659,784])}
+else{S.streak=0;if(k)S.fool[k.t]++;S.msg=k?"Tuzağa düştün ama sorun değil, hata yapmak öğrenmenin parçası. Altta nedenini oku: "+RULES[k.t][1].split(": ")[1]+" kuralı bu haberi ele verirdi.":"Süre doldu! Yeşil damgalı kart gerçek haberdi. Bir sonraki dosyada daha hızlı ol!";snd([300,200])}
+draw(1)}
+function next(){if(S.lv<9){S.lv++;level()}else end()}
+function end(){var r=RK.filter(function(x){return S.right>=x[0]})[0][1],w=0,t="";for(var i=0;i<5;i++){if(S.fool[i]>S.fool[w])w=i;t+='<div class="rr"><span>'+RULES[i][0]+' '+RULES[i][1].split(": ")[1]+'</span><span>✅ '+S.get[i]+' &nbsp; ❌ '+S.fool[i]+'</span></div>'}
+h('<div class="panel" style="max-width:640px;margin:20px auto"><div class="big">🕵️</div><h1 style="text-align:center;margin:.2em 0">'+r+'</h1><p style="text-align:center;color:var(--mu)">Vaka kapandı!</p><div class="sx"><div><b>'+S.right+'/10</b>doğru</div><div><b>'+S.best+'</b>en iyi seri</div><div><b>'+S.score+'</b>puan</div></div><h3>🧾 Yakalama / Kandırılma Raporu</h3>'+t+(S.fool[w]>0?'<p class="ex2">En çok <b>'+RULES[w][1].split(": ")[1]+'</b> konusunda zorlandın. Kuralı bir kez daha okumak ister misin?</p>':'<p class="ex2" style="border-color:var(--ok)">Hiçbir tekniğe kanmadın, harika!</p>')+'<p style="text-align:center;color:var(--mu)">Şüphelendiğinde paylaşmadan önce resmî kaynaktan doğrula!</p><div class="row"><button class="p" onclick="start()">🔄 Tekrar Oyna</button><button onclick="rules(0)">🎒 Kurallar</button></div></div>');if(S.right>=7){conf();snd([523,659,784,1047])}}
+home();
+</script>
+</body>
+</html>
